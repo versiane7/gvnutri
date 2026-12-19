@@ -1,0 +1,326 @@
+.sy {
+  position: relative;
+  padding: clamp(96px, 13vh, 160px) 0;
+  background: var(--paper);
+}
+.sy__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: clamp(20px, 3vw, 44px);
+  margin-top: clamp(40px, 6vh, 72px);
+  align-items: start;
+}
+.sy__stage {
+  padding: 44px 18px 18px;
+  overflow: hidden;
+}
+.sy__tag {
+  position: absolute;
+  top: 18px;
+  left: 36px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+.sy__svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.sy-membrane {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sy-membrane-side {
+  stroke-width: 2;
+}
+.sy-pre {
+  --glow: 0;
+  filter: drop-shadow(0 0 calc(var(--glow) * 22px) rgba(245, 166, 35, 0.9));
+}
+.sy-vesicle {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 1.6;
+}
+.sy-docked {
+  fill: var(--white);
+  stroke: var(--green);
+  stroke-width: 2;
+}
+.sy-da,
+.sy-dot {
+  fill: var(--green);
+}
+.sy-dot {
+  stroke: var(--white);
+  stroke-width: 1.2;
+}
+.sy-ca-wall {
+  fill: #eadcbc;
+  stroke: var(--forest);
+  stroke-width: 1.2;
+}
+.sy-ca-gate {
+  fill: var(--forest);
+}
+.sy-ca-ion {
+  fill: #f28db2;
+  stroke: #a23a6a;
+  stroke-width: 1;
+}
+.sy-rec {
+  --on: 0;
+}
+.sy-rec path {
+  stroke: var(--forest);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transition: filter 0.3s;
+}
+.sy-rec--d1 path {
+  fill: color-mix(in srgb, var(--green) calc(var(--on) * 100%), #eadcbc);
+}
+.sy-rec--d2 path {
+  fill: color-mix(in srgb, #7a4f00 calc(var(--on) * 100%), #f6eedb);
+}
+.sy-rec {
+  filter: drop-shadow(0 0 calc(var(--on) * 10px) rgba(197, 138, 26, 0.8));
+}
+.sy-signal {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.sy-dat {
+  --on: 0;
+}
+.sy-dat-body {
+  fill: color-mix(in srgb, var(--signal) calc(var(--on) * 100%), #ffffff);
+  stroke: var(--forest);
+  stroke-width: 1.4;
+}
+.sy-dat-core {
+  stroke: var(--forest);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+.sy-auto {
+  --on: 0;
+}
+.sy-auto-body {
+  fill: color-mix(in srgb, #f28db2 calc(var(--on) * 100%), #ffffff);
+  stroke: var(--forest);
+  stroke-width: 1.3;
+}
+
+/* estruturas clicáveis */
+.sy-hot {
+  cursor: pointer;
+  outline: none;
+}
+.sy-hot > * {
+  transition: filter 0.3s;
+}
+@media (hover: hover) {
+  .sy-hot:hover > * {
+    filter: drop-shadow(0 0 6px rgba(156, 101, 0, 0.6));
+  }
+}
+.sy-hot.is-on > *,
+.sy-hot:focus-visible > * {
+  filter: drop-shadow(0 0 0.5px var(--green)) drop-shadow(0 0 8px rgba(156, 101, 0, 0.9));
+}
+
+.sy__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 14px 10px 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.sy__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.sy-l {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.sy-l--da {
+  background: var(--green);
+}
+.sy-l--ca {
+  background: #f28db2;
+  box-shadow: inset 0 0 0 1px #a23a6a;
+}
+.sy-l--d1 {
+  border-radius: 2px;
+  background: #eadcbc;
+  box-shadow: inset 0 0 0 1.2px var(--forest);
+}
+.sy-l--d2 {
+  border-radius: 2px;
+  background: #f6eedb;
+  box-shadow: inset 0 0 0 1.2px var(--forest);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* passos */
+.sy__side {
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.sy__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sy__count {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.sy__steps {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.sy__steps li {
+  border-bottom: 1px solid var(--line);
+}
+.sy__steps button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 0;
+  text-align: left;
+}
+.sy__n {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 11px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--muted);
+  transition: background 0.4s, color 0.4s, box-shadow 0.4s;
+}
+.sy__t {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 112%;
+  font-variation-settings: "wdth" 112;
+  font-size: 16px;
+  color: var(--muted);
+  transition: color 0.4s;
+}
+.sy__steps li.is-done .sy__n {
+  background: var(--mint);
+  color: var(--green);
+  box-shadow: none;
+}
+.sy__steps li.is-on .sy__n {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 0 0 5px rgba(156, 101, 0, 0.15);
+}
+.sy__steps li.is-on .sy__t,
+.sy__steps li.is-done .sy__t {
+  color: var(--forest);
+}
+@media (hover: hover) {
+  .sy__steps button:hover .sy__t {
+    color: var(--green);
+  }
+}
+.sy__d {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-apple);
+}
+.sy__d > p {
+  overflow: hidden;
+  padding-left: 44px;
+  font-size: 15px;
+  color: #3f3d38;
+}
+.sy__steps li.is-on .sy__d {
+  grid-template-rows: 1fr;
+}
+.sy__steps li.is-on .sy__d > p {
+  padding-bottom: 16px;
+}
+
+.sy__part {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14.5px;
+  color: #3f3d38;
+}
+.sy__part.is-open {
+  background: var(--forest);
+  color: rgba(246, 238, 219, 0.82);
+  box-shadow: none;
+}
+.sy__part-k {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.sy__part strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--white);
+}
+.sy__part-x {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 11px;
+  color: var(--muted-dark);
+  text-decoration: underline;
+}
+.sy__part-hint .mono {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1000px) {
+  .sy__layout {
+    grid-template-columns: 1fr;
+  }
+  .sy__side {
+    position: static;
+  }
+  .sy__stage {
+    padding: 40px 8px 10px;
+  }
+}

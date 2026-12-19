@@ -1,0 +1,268 @@
+/* ─────────────────────────────────────────────────────────────
+   Ilustrações científicas (SVG) — estilo prancha de atlas:
+   contorno firme, hachura fina, regiões em verde e legendas mono.
+   ───────────────────────────────────────────────────────────── */
+.brain-s {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bs-cerebrum,
+.bs-cerebellum,
+.bs-stem {
+  stroke: none;
+}
+.bs-outline {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+.bs-cerebellum,
+.bs-stem {
+  stroke: var(--forest);
+  stroke-width: 1.6;
+}
+.bs-cortex {
+  fill: none;
+  stroke: #eadcbc;
+  stroke-width: 22;
+  opacity: 0.75;
+}
+.bs-sulcus {
+  fill: none;
+  stroke: var(--forest);
+  stroke-linecap: round;
+  opacity: 0.62;
+}
+.bs-folia {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.bs-arbor {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.bs-ventricle {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.bs-cc {
+  fill: #f4ead3;
+  stroke: var(--forest);
+  stroke-width: 1.4;
+}
+.bs-fornix {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.16;
+}
+.bs-thal {
+  fill: #f7efdd;
+  stroke: var(--forest);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+/* vias dopaminérgicas */
+.bs-path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  animation: bs-flow 1.6s linear infinite;
+}
+.bs-path--nigrostriatal {
+  stroke: #7a4f00;
+  stroke-dasharray: 9 5;
+}
+.bs-path--mesocortical {
+  stroke-dasharray: 1 6;
+  stroke-width: 2.6;
+}
+@keyframes bs-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.bs-pulse {
+  fill: var(--white);
+  stroke: var(--green);
+  stroke-width: 2.4;
+}
+
+/* regiões */
+.bs-region {
+  transition: opacity 0.5s var(--ease-apple);
+}
+.bs-region__shape {
+  stroke: var(--forest);
+  stroke-width: 1.4;
+  transition: filter 0.4s, stroke-width 0.4s;
+}
+.bs-region--pfc .bs-region__shape {
+  opacity: 0.3;
+}
+.bs-region--str .bs-region__shape {
+  opacity: 0.5;
+}
+.bs-region__glow {
+  opacity: 0.4;
+}
+.bs-region.is-dim {
+  opacity: 0.25;
+}
+.brain-s.is-interactive .bs-region {
+  cursor: pointer;
+  outline: none;
+}
+@media (hover: hover) {
+  .brain-s.is-interactive .bs-region:hover .bs-region__shape {
+    stroke-width: 2.6;
+  }
+  .brain-s.is-interactive .bs-region--pfc:hover .bs-region__shape {
+    opacity: 0.36;
+  }
+}
+.bs-region:focus-visible .bs-region__shape,
+.bs-region.is-active .bs-region__shape {
+  stroke-width: 3;
+}
+.bs-region--pfc.is-active .bs-region__shape {
+  opacity: 0.42;
+}
+.bs-region--str.is-active .bs-region__shape {
+  opacity: 0.8;
+}
+
+/* legendas */
+.bs-label {
+  transition: opacity 0.5s var(--ease-apple);
+}
+.brain-s.is-interactive .bs-label {
+  cursor: pointer;
+}
+.bs-label.is-dim {
+  opacity: 0.3;
+}
+.bs-label__line {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 0.9;
+  opacity: 0.6;
+}
+.bs-label__dot {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 1.4;
+}
+.bs-label__text {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  fill: var(--forest);
+}
+.bs-label__n {
+  fill: var(--green);
+  font-weight: 600;
+}
+.bs-label.is-active .bs-label__text {
+  fill: var(--green);
+  font-weight: 600;
+}
+.bs-label.is-active .bs-label__dot {
+  fill: var(--green);
+}
+
+/* moldura de prancha reaproveitada pelo atlas e pelo hero */
+.plate {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.plate__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--line-strong);
+  border-style: solid;
+  border-width: 0;
+}
+.plate__corner--tl {
+  top: 14px;
+  left: 14px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.plate__corner--tr {
+  top: 14px;
+  right: 14px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.plate__corner--bl {
+  bottom: 14px;
+  left: 14px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+.plate__corner--br {
+  bottom: 14px;
+  right: 14px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* traço genérico dos desenhos auxiliares */
+.ill-line {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ill-thin {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+.ill-fill {
+  fill: var(--mint);
+  stroke: var(--forest);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.ill-green {
+  fill: var(--green);
+}
+.ill-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--forest);
+  letter-spacing: 0.02em;
+}
+.ill-text--sm {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-path {
+    animation: none;
+  }
+}

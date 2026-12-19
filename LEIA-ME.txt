@@ -1,0 +1,66 @@
+ATLAS DOPAMINA
+==============
+
+O QUE É
+Plataforma educativa sobre dopamina e neurociência do comportamento, com agendamento de consultas.
+
+Seções principais:
+Abertura com ilustração do cérebro, o que é dopamina, mapa mental interativo, liberação da dopamina na sinapse (animação em 6 etapas), atlas científico (6 pranchas), dopamina no dia a dia, ciclo da recompensa, comportamento moderno, motivação (gráficos), conhecimento na prática, agendamento, contato, referências científicas e rodapé. Página extra: /privacidade.
+
+
+COMO RODAR NO SEU COMPUTADOR
+Você precisa ter o Node.js instalado (https://nodejs.org, versão LTS).
+
+1. Abra o terminal dentro desta pasta.
+2. Digite o comando abaixo e espere terminar (só precisa na primeira vez):
+
+      npm install
+
+3. Depois digite:
+
+      npm run dev
+
+4. Abra o navegador no endereço:
+
+      http://localhost:3000
+
+Para parar o site, volte no terminal e aperte Ctrl + C.
+
+
+ONDE COLOCAR OS CONTATOS REAIS
+Abra o arquivo  src/data/site.ts  e preencha:
+
+      whatsapp: "5511999998888"     (55 + DDD + número, só dígitos)
+      phone:    "551133334444"
+      email:    "contato@seudominio.com.br"
+      url:      "https://seudominio.com.br"   (usado no SEO)
+
+Enquanto estiverem vazios, o site mostra [INSERIR NÚMERO] e [INSERIR E-MAIL] e os botões levam ao formulário de agendamento. Assim que preencher, cabeçalho, menu, contato, rodapé e botão flutuante do WhatsApp passam a usar os dados reais.
+
+Na página de privacidade (src/app/privacidade/page.tsx) também há campos [INSERIR ...]: nome/CNPJ do responsável, prazo de retenção e data.
+
+
+AGENDAMENTO
+O formulário envia uma SOLICITAÇÃO (não confirma horário sozinho). Os dados são validados no navegador e de novo no servidor (src/app/api/agendamento/route.ts).
+
+Para receber as solicitações, crie um arquivo  .env.local  na raiz com:
+
+      BOOKING_WEBHOOK_URL=https://endereço-do-seu-webhook
+      BOOKING_WEBHOOK_SECRET=uma-senha-opcional
+
+O site envia um JSON com os dados e um campo "calendarEvent" já no formato do Google Calendar (início, fim, fuso America/Sao_Paulo, status "tentative"). Funciona com Google Apps Script, Make, Zapier, n8n ou qualquer CRM que receba webhooks.
+
+Sem o webhook configurado, o visitante vê "Solicitação registrada" e é orientado a enviar também pelo WhatsApp — nada é dado como confirmado.
+
+Horários e tipos de atendimento: src/lib/booking.ts (TIME_SLOTS e SERVICE_TYPES).
+
+
+CONTEÚDO CIENTÍFICO
+Todas as referências estão em src/data/references.ts, com link DOI. Os selos "Evidência estabelecida", "Hipótese em debate" e "Explicação simplificada" indicam o grau de certeza de cada afirmação. Recomenda-se uma revisão por profissional da área antes da publicação.
+
+
+PARA PUBLICAR
+      npm run build
+      npm start
+
+Ou envie a pasta para a Vercel (vercel.com) e configure as variáveis do agendamento no painel do projeto.

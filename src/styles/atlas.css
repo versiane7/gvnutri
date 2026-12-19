@@ -1,0 +1,573 @@
+.at {
+  position: relative;
+  padding: clamp(96px, 13vh, 160px) 0;
+  background: var(--white);
+}
+.at__layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 320px;
+  gap: clamp(18px, 2.4vw, 36px);
+  margin-top: clamp(40px, 6vh, 72px);
+  align-items: start;
+}
+
+/* índice de pranchas */
+.at__index {
+  display: grid;
+  border-top: 1px solid var(--line);
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.at__index li {
+  border-bottom: 1px solid var(--line);
+}
+.at__index button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: baseline;
+  width: 100%;
+  padding: 16px 0;
+  text-align: left;
+}
+.at__roman {
+  font-size: 12px;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.at__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 112%;
+  font-variation-settings: "wdth" 112;
+  font-size: 15.5px;
+  line-height: 1.2;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.at__bar {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-apple);
+}
+.at__index button.is-on .at__name {
+  color: var(--forest);
+  font-weight: 800;
+}
+.at__index button.is-on .at__roman {
+  color: var(--green);
+}
+.at__index button.is-on .at__bar {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .at__index button:hover .at__name {
+    color: var(--forest);
+  }
+}
+
+/* prancha */
+.at__plate {
+  padding: 18px 18px 16px;
+  background: var(--paper);
+}
+.at__plate-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 18px 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--green);
+}
+.at__plate-sub {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+.at__stage {
+  position: relative;
+  aspect-ratio: 1000 / 700;
+  display: grid;
+  place-items: center;
+}
+.at__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.at__hint {
+  padding: 6px 18px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* leitura */
+.at__read {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.at__k {
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.14em;
+}
+.at__read h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-variation-settings: "wdth" 118;
+  text-transform: uppercase;
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.at__lead {
+  font-size: 15.5px;
+  color: #3f3d38;
+}
+.at__points {
+  display: grid;
+  gap: 8px;
+}
+.at__points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.at__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--green);
+}
+.at__read .ev {
+  justify-self: start;
+}
+.at__detail {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+  color: rgba(246, 238, 219, 0.82);
+  font-size: 14.5px;
+  animation: at-in 0.6s var(--ease-apple);
+}
+@keyframes at-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.at__detail .mono {
+  font-size: 10.5px;
+  color: var(--signal);
+  letter-spacing: 0.06em;
+}
+.at__detail strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--white);
+}
+.at__path {
+  font-size: 11px !important;
+}
+.at__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.at__chips button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  box-shadow: inset 0 0 0 1px var(--line-dark);
+  color: rgba(246, 238, 219, 0.8);
+}
+.at__chips button.is-on {
+  background: var(--signal);
+  color: var(--forest);
+}
+
+@media (max-width: 1200px) {
+  .at__layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .at__read {
+    grid-column: 2;
+    position: static;
+  }
+}
+@media (max-width: 860px) {
+  .at__layout {
+    grid-template-columns: 1fr;
+  }
+  .at__index {
+    position: static;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border: 0;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 4px;
+    scrollbar-width: none;
+  }
+  .at__index li {
+    border: 0;
+    flex: none;
+  }
+  .at__index button {
+    display: inline-flex;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .at__index button.is-on {
+    background: var(--forest);
+  }
+  .at__index button.is-on .at__name,
+  .at__index button.is-on .at__roman {
+    color: var(--white);
+  }
+  .at__bar {
+    display: none;
+  }
+  .at__name {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .at__read {
+    grid-column: auto;
+  }
+  .at__plate {
+    padding: 12px 6px;
+  }
+  .at__plate-sub {
+    display: none;
+  }
+}
+
+/* ── Estilos das pranchas II–VI ───────────────────────────── */
+.ill-lead {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+.ill-lead--green {
+  stroke: var(--green);
+  opacity: 0.9;
+  stroke-width: 1.2;
+}
+.ill-text--strong {
+  font-weight: 600;
+  fill: var(--green);
+  font-size: 14px;
+}
+
+/* rede neural */
+.nn-dend {
+  fill: none;
+  stroke: var(--forest);
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.nn-dend.is-da {
+  stroke: var(--green);
+  opacity: 0.8;
+}
+.nn-soma {
+  stroke: var(--forest);
+  stroke-width: 1.5;
+}
+.nn-nucleus {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+.nn-nucleus.is-da {
+  stroke: var(--white);
+}
+.nn-axon {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.nn-axon-g.is-da .nn-axon {
+  stroke: var(--green);
+}
+.nn-bead {
+  fill: var(--green);
+  stroke: var(--white);
+  stroke-width: 1.5;
+}
+.nn-bouton {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 1.6;
+}
+.nn-axon-g.is-da .nn-bouton {
+  fill: var(--green);
+}
+.nn-syn {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.nn-spike {
+  fill: var(--signal);
+  stroke: var(--green);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+/* circuito de recompensa */
+.rc-edge path {
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity 0.4s;
+}
+.rc-edge__base {
+  stroke-width: 2;
+}
+.rc-edge--da .rc-edge__base {
+  stroke: var(--green);
+  stroke-width: 2.6;
+}
+.rc-edge--glu .rc-edge__base {
+  stroke: var(--forest);
+  opacity: 0.6;
+}
+.rc-edge--gaba .rc-edge__base {
+  stroke: var(--muted);
+  stroke-dasharray: 6 5;
+}
+.rc-edge__flow {
+  stroke: var(--signal);
+  stroke-width: 4;
+  stroke-dasharray: 2 26;
+  animation: mm-flow 1.3s linear infinite;
+  opacity: 0;
+}
+.rc-edge--da .rc-edge__flow {
+  opacity: 1;
+  stroke: #f2b544;
+}
+.rc-edge.is-dim path {
+  opacity: 0.1;
+}
+.rc-mark--da {
+  fill: var(--green);
+}
+.rc-mark--glu {
+  fill: var(--forest);
+}
+.rc-mark--gaba {
+  stroke: var(--muted);
+  stroke-width: 2.4;
+}
+.rc-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.4s;
+}
+.rc-node__c {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 1.6;
+  transition: fill 0.3s, stroke-width 0.3s;
+}
+.rc-node.is-da .rc-node__c {
+  fill: var(--green);
+}
+.rc-node__s {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  fill: var(--forest);
+  pointer-events: none;
+}
+.rc-node.is-da .rc-node__s {
+  fill: var(--white);
+}
+.rc-node.is-on .rc-node__c,
+.rc-node:focus-visible .rc-node__c {
+  stroke-width: 4;
+  fill: var(--mint);
+}
+.rc-node.is-da.is-on .rc-node__c {
+  fill: var(--green-hot);
+}
+.rc-node.is-dim {
+  opacity: 0.35;
+}
+@media (hover: hover) {
+  .rc-node:hover .rc-node__c {
+    stroke-width: 3;
+  }
+}
+
+/* vista lateral */
+.bl-area {
+  fill: var(--green);
+  fill-opacity: 0.32;
+  stroke: var(--forest);
+  stroke-width: 1.2;
+  cursor: pointer;
+  outline: none;
+  transition: fill-opacity 0.35s, opacity 0.35s;
+}
+.bl-area:nth-of-type(2n) {
+  fill-opacity: 0.5;
+}
+@media (hover: hover) {
+  .bl-area:hover {
+    fill-opacity: 0.6;
+  }
+}
+.bl-area.is-on,
+.bl-area:focus-visible {
+  fill-opacity: 0.8;
+}
+.bl-area.is-dim {
+  opacity: 0.4;
+}
+.bl-label.is-on .ill-text {
+  fill: var(--green);
+  font-weight: 600;
+}
+
+/* corte coronal */
+.cor-hemi {
+  fill: #f3e9d2;
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+.cor-white {
+  fill: #fdfaf3;
+}
+.cor-vent {
+  fill: var(--forest);
+  opacity: 0.82;
+}
+.cor-gray {
+  fill: #eadcbc;
+  stroke: var(--forest);
+  stroke-width: 1.3;
+}
+.cor-fiber {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 0.8;
+  opacity: 0.35;
+}
+.cor-cc {
+  fill: #fdfaf3;
+  stroke: var(--forest);
+  stroke-width: 1.3;
+}
+.cor-nac-shell {
+  fill: var(--green);
+  fill-opacity: 0.35;
+  stroke: var(--green);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+.cor-nac-core {
+  fill: var(--green);
+  stroke: var(--forest);
+  stroke-width: 1.2;
+}
+
+/* mesencéfalo */
+.mid-pag {
+  fill: #f3e9d2;
+  stroke: var(--forest);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.mid-aq {
+  fill: var(--forest);
+}
+.mid-red {
+  fill: #eedfd7;
+  stroke: #8a5a4a;
+  stroke-width: 1.2;
+}
+.mid-ped {
+  fill: #fdfaf3;
+  stroke: var(--forest);
+  stroke-width: 1.2;
+}
+.mid-sn path {
+  fill: #1b2130;
+  stroke: var(--forest);
+  stroke-width: 1;
+}
+.mid-vta path {
+  fill: var(--green);
+  stroke: var(--forest);
+  stroke-width: 1.3;
+}
+.mid-cell {
+  fill: var(--signal);
+}
+.mid-sn,
+.mid-vta {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.35s, filter 0.35s;
+}
+.mid-sn.is-on,
+.mid-vta.is-on,
+.mid-sn:focus-visible,
+.mid-vta:focus-visible {
+  filter: drop-shadow(0 0 8px rgba(197, 138, 26, 0.9));
+}
+.mid-sn.is-dim,
+.mid-vta.is-dim {
+  opacity: 0.35;
+}
+.mid-out circle {
+  fill: var(--white);
+  stroke: var(--green);
+  stroke-width: 1.5;
+}
+.mid-out .mid-out__dot {
+  fill: var(--green);
+  stroke: none;
+}
+.mid-mini path {
+  fill: var(--mint);
+  stroke: var(--forest);
+  stroke-width: 8;
+}
+.mid-mini .mid-mini__cut {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 18;
+}

@@ -1,0 +1,524 @@
+.ed {
+  position: relative;
+  background: var(--mint);
+}
+.ed__pin {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(22px, 4vh, 44px);
+  padding: calc(var(--header-h) + 20px) 0 32px;
+  overflow: hidden;
+}
+.ed__head {
+  display: grid;
+  gap: 16px;
+}
+.ed__head-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  align-items: end;
+  gap: 20px 48px;
+}
+.ed__head .section-title {
+  font-size: clamp(34px, 5vw, 76px);
+}
+.ed__head .lead {
+  justify-self: end;
+}
+
+.ed__viewport {
+  position: relative;
+}
+.ed__track {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  width: max-content;
+  padding: 0 var(--gutter);
+  will-change: transform;
+}
+.ed__card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: clamp(300px, 34vw, 500px);
+  border-radius: var(--radius);
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -40px rgba(17, 20, 27, 0.35);
+}
+.ed__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(200px, 34vh, 330px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.ed__art .scene {
+  width: 100%;
+  height: 100%;
+}
+.ed__num {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+.ed__text {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 22px 26px 26px;
+}
+.ed__kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.ed__text h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-variation-settings: "wdth" 118;
+  text-transform: uppercase;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.ed__text > p:not(.ed__kicker) {
+  font-size: 15px;
+  color: #3f3d38;
+}
+.ed__text .link-arrow {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.ed__foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ed__progress {
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.ed__progress i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 900px) {
+  .ed__pin {
+    min-height: 0;
+    padding: clamp(80px, 12vh, 120px) 0 64px;
+  }
+  .ed__head-row {
+    grid-template-columns: 1fr;
+  }
+  .ed__head .lead {
+    justify-self: start;
+  }
+  .ed__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ed__viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .ed__card {
+    width: min(82vw, 380px);
+    scroll-snap-align: center;
+  }
+  .ed__foot {
+    display: none;
+  }
+}
+
+/* ── Detalhe (folha) ──────────────────────────────────────── */
+.sheet__kicker {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.ed-detail {
+  display: grid;
+  gap: 16px;
+}
+.ed-detail__art {
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+}
+.ed-detail__art .scene {
+  width: 100%;
+  height: 100%;
+}
+.ed-detail h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-variation-settings: "wdth" 118;
+  text-transform: uppercase;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.ed-detail__lead {
+  color: #3f3d38;
+}
+.ed-detail__loop {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.ed-detail__loop li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ed-detail__loop .mono {
+  font-size: 11px;
+  color: var(--green);
+  padding-top: 3px;
+}
+.ed-detail__loop b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--forest);
+}
+.ed-detail__loop p {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.ed-detail__note {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  font-size: 14.5px;
+  color: #3f3d38;
+}
+.ed-detail__src {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ed-detail__tip {
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+  color: var(--white);
+}
+.ed-detail__tip .mono {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: 6px;
+}
+
+/* ── Arte das cenas ───────────────────────────────────────── */
+.scene .sc-bg {
+  fill: var(--mint);
+}
+.ed-detail__art .scene .sc-bg,
+.ed__art .scene .sc-bg {
+  fill: #f4ead3;
+}
+.sc-skin {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+.sc-cloth {
+  fill: var(--green);
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.sc-dark-cloth {
+  fill: var(--forest);
+}
+.sc-dark {
+  fill: var(--forest);
+}
+.sc-torso {
+  stroke: var(--green);
+  stroke-linecap: round;
+  fill: none;
+}
+.sc-limb-o {
+  stroke: var(--forest);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sc-limb {
+  stroke: var(--white);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sc-line {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-line--thin {
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+.sc-line--bold {
+  stroke-width: 3;
+}
+.sc-line--green {
+  stroke: var(--green);
+}
+.sc-line--white {
+  stroke: var(--white);
+}
+.sc-card {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+.sc-cloth-card {
+  fill: var(--green);
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+.sc-screen {
+  fill: #fbecc9;
+}
+.sc-ring {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sc-ring 2.4s var(--ease-out) infinite;
+}
+@keyframes sc-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.sc-heart {
+  fill: var(--green);
+}
+.sc-heart--white {
+  fill: var(--white);
+}
+.sc-dot {
+  fill: var(--green);
+}
+.sc-t {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  fill: var(--forest);
+}
+.sc-t--white {
+  fill: var(--white);
+  font-size: 10px;
+}
+.sc-star {
+  fill: var(--signal);
+  stroke: var(--forest);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.sc-accent-fill {
+  fill: var(--signal);
+  stroke: var(--forest);
+  stroke-width: 1.5;
+}
+.sc-cue {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sc-spin 24s linear infinite;
+}
+@keyframes sc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sc-float {
+  animation: sc-float 4s var(--ease-out) infinite;
+}
+.sc-float--2 {
+  animation-delay: 1.3s;
+}
+.sc-float--3 {
+  animation-delay: 2.6s;
+}
+@keyframes sc-float {
+  0% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}
+.sc-steam path {
+  stroke-dasharray: 8 6;
+  animation: sc-steam 2.4s linear infinite;
+  opacity: 0.8;
+}
+@keyframes sc-steam {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.sc-runner {
+  animation: sc-bob 0.9s ease-in-out infinite alternate;
+}
+@keyframes sc-bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+.sc-speed path {
+  animation: sc-dash 1.2s linear infinite;
+  stroke-dasharray: 30 18;
+}
+@keyframes sc-dash {
+  to {
+    stroke-dashoffset: 48;
+  }
+}
+.sc-ecg {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 180;
+  animation: sc-ecg 2.6s linear infinite;
+}
+@keyframes sc-ecg {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+.sc-xp-bg {
+  fill: rgba(17, 20, 27, 0.2);
+}
+.sc-xp {
+  fill: var(--green);
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: sc-xp 3.2s var(--ease-out) infinite;
+}
+@keyframes sc-xp {
+  0% {
+    transform: scaleX(0.15);
+  }
+  70%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+.sc-pop {
+  animation: sc-float 3.2s var(--ease-out) infinite;
+  animation-delay: 1.8s;
+}
+.sc-step {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+.sc-step.is-done {
+  fill: #eadcbc;
+}
+.sc-mile {
+  fill: var(--white);
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+.sc-mile.is-done {
+  fill: var(--green);
+}
+.sc-flag {
+  fill: var(--green);
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: sc-flag 1.6s ease-in-out infinite alternate;
+}
+@keyframes sc-flag {
+  to {
+    transform: skewY(-6deg) scaleX(0.92);
+  }
+}
+.sc-path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  animation: sc-dash 2.4s linear infinite reverse;
+}
+.sc-climber {
+  animation: sc-bob 1.2s ease-in-out infinite alternate;
+}
+.sc-spark .sc-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sc-twinkle 1.8s ease-in-out infinite alternate;
+}
+.sc-spark .sc-star + .sc-star {
+  animation-delay: 0.9s;
+}
+@keyframes sc-twinkle {
+  from {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1.1) rotate(45deg);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,310 @@
+.hdr {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  transition: transform 0.6s var(--ease-apple);
+}
+.hdr.is-hidden {
+  transform: translateY(-100%);
+}
+
+/* Faixa superior verde-escura */
+.hdr__top {
+  background: var(--forest);
+  color: rgba(246, 238, 219, 0.82);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  transition: margin-top 0.5s var(--ease-apple);
+}
+.hdr.is-scrolled .hdr__top {
+  margin-top: -32px;
+}
+.hdr__top-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 32px;
+  padding: 0 var(--gutter);
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.hdr__top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.3s;
+}
+@media (hover: hover) {
+  .hdr__top a:hover {
+    color: var(--signal);
+  }
+}
+.hdr__top-claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.hdr__top-claim i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.18);
+}
+.hdr__top-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.hdr__sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(246, 238, 219, 0.25);
+}
+
+.hdr__bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  background: rgba(251, 248, 241, 0.84);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid var(--line);
+  transition: height 0.5s var(--ease-apple), background 0.5s;
+}
+.hdr.is-scrolled .hdr__bar {
+  height: calc(var(--header-h) - 8px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.hdr__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+}
+.hdr__nav a {
+  position: relative;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* traço verde sob o item ativo — como um marcador de página do atlas */
+.hdr__nav a::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 1.5px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease-apple);
+}
+.hdr__nav a.is-active {
+  color: var(--green);
+}
+.hdr__nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+.hdr__right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.hdr__menu {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.2px var(--line-strong);
+  transition: background 0.3s, color 0.3s;
+}
+@media (hover: hover) {
+  .hdr__menu:hover {
+    background: var(--forest);
+    color: var(--white);
+  }
+}
+
+/* com o menu completo à vista, o WhatsApp vira ícone até sobrar espaço */
+@media (min-width: 1361px) and (max-width: 1640px) {
+  .hdr__wa span {
+    display: none;
+  }
+  .hdr__wa {
+    width: 40px;
+    padding: 0;
+  }
+  .hdr__nav a {
+    padding: 8px 8px;
+    font-size: 13px;
+  }
+  .hdr__nav a::after {
+    left: 8px;
+    right: 8px;
+  }
+}
+
+@media (max-width: 1360px) {
+  .hdr__nav {
+    display: none;
+  }
+  .hdr__menu {
+    display: grid;
+  }
+  .hdr__bar {
+    grid-template-columns: auto 1fr;
+  }
+}
+@media (max-width: 1000px) {
+  .hdr__top-hide,
+  .hdr__top .hdr__sep {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .hdr__wa span {
+    display: none;
+  }
+  .hdr__wa {
+    width: 40px;
+    padding: 0;
+  }
+  .hdr__top-claim {
+    font-size: 10px;
+  }
+  .hdr__top-right {
+    display: none;
+  }
+}
+@media (max-width: 460px) {
+  .hdr__cta span {
+    display: none;
+  }
+  .hdr__cta {
+    width: 40px;
+    padding: 0;
+  }
+  .hdr__bar {
+    gap: 10px;
+  }
+}
+
+/* ── Menu em tela cheia ─────────────────────────────────────── */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  padding: 18px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  background: var(--forest);
+  color: var(--white);
+  visibility: hidden;
+  overflow: hidden;
+  clip-path: inset(0 0 100% 0);
+}
+.menu__mark {
+  position: absolute;
+  right: -14vmin;
+  bottom: -18vmin;
+  width: 74vmin;
+  color: var(--signal);
+  opacity: 0.08;
+  pointer-events: none;
+  --logo-dot: var(--signal);
+}
+.menu__mark svg {
+  width: 100%;
+  height: auto;
+}
+@keyframes menu-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.menu__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+}
+.menu__close {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.2px rgba(246, 238, 219, 0.3);
+}
+.menu__nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0px, 0.6vh, 8px);
+  flex: 1;
+  padding: 3vh 0;
+}
+.menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  text-transform: uppercase;
+  font-size: clamp(24px, min(6.2vh, 7vw), 72px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  transition: color 0.3s;
+}
+.menu__link .roll {
+  padding-bottom: 0.08em;
+}
+@media (hover: hover) {
+  .menu__link:hover {
+    color: var(--signal);
+  }
+}
+.menu__idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--signal);
+  transform: translateY(-1.8em);
+}
+.menu__foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+.menu__note {
+  margin-left: auto;
+  font-size: 13px;
+  color: rgba(246, 238, 219, 0.55);
+}
+@media (max-width: 640px) {
+  .menu__note {
+    margin-left: 0;
+  }
+}
