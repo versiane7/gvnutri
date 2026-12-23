@@ -22,6 +22,7 @@ export default function HomePage() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <Booking />
         <Ticker />
         <Dopamine />
         <MindMap />
@@ -32,7 +33,6 @@ export default function HomePage() {
         <Modern />
         <Motivation />
         <Practice />
-        <Booking />
         <Contact />
         <References />
       </main>
