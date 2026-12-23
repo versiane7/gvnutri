@@ -7,25 +7,19 @@ import { externalProps, hasWhatsApp, waLink } from "@/data/site";
 import {
   EMPTY_BOOKING,
   SERVICE_TYPES,
-  TIME_SLOTS,
   bookingMessage,
-  formatDateBR,
   maskPhone,
-  maxDateISO,
   serviceLabel,
-  todayISO,
   validateBooking,
   type BookingErrors,
   type BookingRequest,
 } from "@/lib/booking";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
-import { useClientValue } from "@/lib/useClientValue";
 
 type Status =
   | { kind: "idle" }
-  | { kind: "sending" }
-  | { kind: "done"; delivered: boolean; protocol: string | null; data: BookingRequest }
+  | { kind: "done"; data: BookingRequest }
   | { kind: "error"; message: string };
 
 export function Booking() {
@@ -34,9 +28,6 @@ export function Booking() {
   const [errors, setErrors] = useState<BookingErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof BookingRequest, boolean>>>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  // datas calculadas no cliente (fuso do visitante)
-  const minDate = useClientValue(todayISO, "");
-  const maxDate = useClientValue(maxDateISO, "");
 
   useGSAP(
     () => {
@@ -66,38 +57,34 @@ export function Booking() {
   };
   const err = (k: keyof BookingRequest) => (touched[k] ? errors[k] : undefined);
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
     const v = validateBooking(form);
     setErrors(v);
-    setTouched({ name: true, phone: true, email: true, date: true, time: true, type: true, reason: true, consent: true });
+    setTouched({ name: true, phone: true, type: true, reason: true, consent: true });
     if (Object.keys(v).length) {
       const first = Object.keys(v)[0];
       root.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    setStatus({ kind: "sending" });
-    try {
-      const res = await fetch("/api/agendamento", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        if (json.errors) setErrors(json.errors);
-        setStatus({ kind: "error", message: json.error ?? "Revise os campos destacados." });
-        return;
-      }
-      setStatus({ kind: "done", delivered: !!json.delivered, protocol: json.protocol, data: form });
-    } catch {
-      setStatus({ kind: "error", message: "Sem conexão no momento. Tente novamente ou fale pelo WhatsApp." });
+    if (!hasWhatsApp) {
+      setStatus({ kind: "error", message: "O WhatsApp ainda não está disponível. Fale com a gente pelo Instagram @gvnutrition_." });
+      return;
     }
+    // aberto direto no clique, senão o navegador bloqueia; sem nova aba, segue na mesma
+    const url = waLink(bookingMessage(form));
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    setStatus({ kind: "done", data: form });
+    if (!tab) window.location.href = url;
   };
 
   /* confirmação: o check se desenha */
   useEffect(() => {
-    if (status.kind !== "done" || prefersReducedMotion()) return;
+    if (status.kind !== "done") return;
+    // o cartão encolhe: traz o aviso de volta para a tela
+    root.current?.querySelector("#agendamento-form")?.scrollIntoView({ block: "center" });
+    if (prefersReducedMotion()) return;
     const el = root.current?.querySelector(".bk__done");
     if (!el) return;
     gsap
@@ -129,13 +116,13 @@ export function Booking() {
           </p>
           <ol className="bk__steps">
             <li>
-              <span className="mono">01</span> Você envia a solicitação com data e horário de preferência.
+              <span className="mono">01</span> Você preenche seus dados e escolhe o atendimento.
             </li>
             <li>
-              <span className="mono">02</span> A equipe verifica a disponibilidade da agenda.
+              <span className="mono">02</span> O WhatsApp abre com a mensagem já escrita. É só enviar.
             </li>
             <li>
-              <span className="mono">03</span> Você recebe o retorno para confirmar o horário.
+              <span className="mono">03</span> A gente combina o dia e o horário por lá.
             </li>
           </ol>
           <a className="btn btn--light" href="#agendamento-form" onClick={(e) => {
@@ -153,20 +140,10 @@ export function Booking() {
                 <circle cx="32" cy="32" r="29" />
                 <path d="M19 33l9 9 17-19" />
               </svg>
-              <p className="mono bk__done-k">{status.protocol ? `Protocolo ${status.protocol}` : "Solicitação"}</p>
-              <h3>{status.delivered ? "Solicitação recebida" : "Solicitação registrada"}</h3>
-              <p>
-                {status.delivered
-                  ? "Recebemos seu pedido. Isto ainda não é a confirmação do horário: entraremos em contato para confirmar a disponibilidade."
-                  : "Seu pedido foi validado, mas o canal automático de recebimento ainda não está ativo. Para garantir o contato, envie a solicitação também pelo WhatsApp."}
-              </p>
+              <p className="mono bk__done-k">Quase lá</p>
+              <h3>Falta só enviar no WhatsApp</h3>
+              <p>Sua mensagem já está escrita na conversa. Toque em enviar para a gente combinar o dia e o horário. Se o WhatsApp não abriu, use o botão abaixo.</p>
               <dl className="bk__summary">
-                <div>
-                  <dt>Data desejada</dt>
-                  <dd>
-                    {formatDateBR(status.data.date)} · {status.data.time}
-                  </dd>
-                </div>
                 <div>
                   <dt>Atendimento</dt>
                   <dd>{serviceLabel(status.data.type)}</dd>
@@ -177,18 +154,13 @@ export function Booking() {
                 </div>
               </dl>
               <div className="bk__done-ctas">
-                {hasWhatsApp && (
-                  <a className="btn btn--green" href={waLink(bookingMessage(status.data, status.protocol ?? undefined))} {...externalProps(waLink())}>
-                    <WhatsAppIcon width={18} height={18} /> Enviar pelo WhatsApp
-                  </a>
-                )}
+                <a className="btn btn--green" href={waLink(bookingMessage(status.data))} {...externalProps(waLink())}>
+                  <WhatsAppIcon width={18} height={18} /> Abrir o WhatsApp
+                </a>
                 <button className="btn btn--ghost" onClick={reset}>
-                  Nova solicitação
+                  Preencher de novo
                 </button>
               </div>
-              {!hasWhatsApp && !status.delivered && (
-                <p className="bk__warn mono">Configuração pendente: número de WhatsApp e canal de recebimento ainda não definidos.</p>
-              )}
             </div>
           ) : (
             <form className="bk__form" onSubmit={submit} noValidate>
@@ -203,35 +175,10 @@ export function Booking() {
                 {err("name") && <p className="fld__err" id="bk-name-e">{err("name")}</p>}
               </div>
 
-              <div className={`fld${err("phone") ? " is-err" : ""}`}>
+              <div className={`fld fld--full${err("phone") ? " is-err" : ""}`}>
                 <label htmlFor="bk-phone">Telefone / WhatsApp *</label>
                 <input id="bk-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(00) 00000-0000" value={form.phone} onChange={(e) => set("phone", maskPhone(e.target.value))} onBlur={() => blur("phone")} aria-invalid={!!err("phone")} aria-describedby={err("phone") ? "bk-phone-e" : undefined} />
                 {err("phone") && <p className="fld__err" id="bk-phone-e">{err("phone")}</p>}
-              </div>
-
-              <div className={`fld${err("email") ? " is-err" : ""}`}>
-                <label htmlFor="bk-email">E-mail *</label>
-                <input id="bk-email" name="email" type="email" autoComplete="email" inputMode="email" value={form.email} onChange={(e) => set("email", e.target.value)} onBlur={() => blur("email")} aria-invalid={!!err("email")} aria-describedby={err("email") ? "bk-email-e" : undefined} />
-                {err("email") && <p className="fld__err" id="bk-email-e">{err("email")}</p>}
-              </div>
-
-              <div className={`fld${err("date") ? " is-err" : ""}`}>
-                <label htmlFor="bk-date">Data desejada *</label>
-                <input id="bk-date" name="date" type="date" min={minDate || undefined} max={maxDate || undefined} value={form.date} onChange={(e) => set("date", e.target.value)} onBlur={() => blur("date")} aria-invalid={!!err("date")} aria-describedby={err("date") ? "bk-date-e" : undefined} />
-                {err("date") && <p className="fld__err" id="bk-date-e">{err("date")}</p>}
-              </div>
-
-              <div className={`fld${err("time") ? " is-err" : ""}`}>
-                <label htmlFor="bk-time">Horário desejado *</label>
-                <select id="bk-time" name="time" value={form.time} onChange={(e) => set("time", e.target.value)} onBlur={() => blur("time")} aria-invalid={!!err("time")} aria-describedby={err("time") ? "bk-time-e" : undefined}>
-                  <option value="">Selecione</option>
-                  {TIME_SLOTS.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-                {err("time") && <p className="fld__err" id="bk-time-e">{err("time")}</p>}
               </div>
 
               <fieldset className={`fld fld--full fld--radio${err("type") ? " is-err" : ""}`}>
@@ -255,12 +202,6 @@ export function Booking() {
                 <span className="fld__count mono">{form.reason.length}/800</span>
               </div>
 
-              {/* honeypot */}
-              <div className="bk__hp" aria-hidden>
-                <label htmlFor="bk-company">Empresa</label>
-                <input id="bk-company" name="company" tabIndex={-1} autoComplete="off" value={form.company} onChange={(e) => set("company", e.target.value)} />
-              </div>
-
               <div className={`fld fld--full fld--check${err("consent") ? " is-err" : ""}`}>
                 <label>
                   <input type="checkbox" name="consent" checked={form.consent} onChange={(e) => { set("consent", e.target.checked); setTouched((t) => ({ ...t, consent: true })); }} />
@@ -282,10 +223,10 @@ export function Booking() {
               )}
 
               <div className="bk__submit">
-                <button className="btn btn--green" type="submit" disabled={status.kind === "sending"}>
-                  {status.kind === "sending" ? "Enviando…" : "Solicitar agendamento"}
+                <button className="btn btn--green" type="submit">
+                  <WhatsAppIcon width={18} height={18} /> Continuar no WhatsApp
                 </button>
-                <p className="mono">Esta é uma solicitação. O horário será confirmado pela equipe.</p>
+                <p className="mono">O dia e o horário são combinados na conversa.</p>
               </div>
             </form>
           )}

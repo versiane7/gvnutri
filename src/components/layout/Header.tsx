@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo, Mark } from "@/components/brand/Logo";
 import { lockScroll, scrollToTarget } from "@/components/effects/SmoothScroll";
 import { CalendarIcon, CloseIcon, MailIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { CONTACT, NAV, externalProps, waLink } from "@/data/site";
+import { CONTACT, NAV, externalProps, hasEmail, hasPhone, hasWhatsApp, waLink } from "@/data/site";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 function Roll({ children }: { children: string }) {
@@ -126,13 +126,21 @@ export function Header() {
               Referências científicas
             </a>
             <span className="hdr__top-right">
-              <a href={CONTACT.phoneHref} onClick={anchor(CONTACT.phoneHref)}>
-                <PhoneIcon width={13} height={13} /> {CONTACT.phoneLabel}
-              </a>
-              <span className="hdr__sep hdr__top-hide" aria-hidden />
-              <a className="hdr__top-hide" href={CONTACT.emailHref} onClick={anchor(CONTACT.emailHref)}>
-                <MailIcon width={13} height={13} /> {CONTACT.emailLabel}
-              </a>
+              {hasWhatsApp && (
+                <a href={wa} {...externalProps(wa)}>
+                  <WhatsAppIcon width={13} height={13} /> {CONTACT.whatsappLabel}
+                </a>
+              )}
+              {hasPhone && (
+                <a className="hdr__top-hide" href={CONTACT.phoneHref}>
+                  <PhoneIcon width={13} height={13} /> {CONTACT.phoneLabel}
+                </a>
+              )}
+              {hasEmail && (
+                <a className="hdr__top-hide" href={CONTACT.emailHref}>
+                  <MailIcon width={13} height={13} /> {CONTACT.emailLabel}
+                </a>
+              )}
             </span>
           </div>
         </div>

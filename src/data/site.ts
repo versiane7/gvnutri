@@ -1,23 +1,20 @@
 /**
  * Dados institucionais.
  *
- * ⚠ Os contatos ainda não foram fornecidos. Preencha os campos abaixo
- * (somente dígitos, com DDI 55 + DDD) e o site inteiro passa a usá-los:
- * cabeçalho, menu, contato, rodapé, botão flutuante e agendamento.
- * Enquanto estiverem vazios, os links levam ao formulário de agendamento
- * e o texto exibe o marcador [INSERIR …] — nada de número inventado.
+ * Contatos usados no site inteiro (somente dígitos, com DDI 55 + DDD).
+ * Telefone e e-mail vazios ficam escondidos.
  */
 export const SITE = {
   name: "GV Nutrition",
   tagline: "Nutrição individual",
   /** Bio do Instagram: "Seu prato + seu cérebro". */
   slogan: "Seu prato + seu cérebro",
-  url: "https://gv-nutrition.vercel.app", // domínio do link da bio do Instagram (usado no SEO)
+  url: "https://gvnutrition.vercel.app", // domínio do link da bio do Instagram (usado no SEO)
   instagram: "https://www.instagram.com/gvnutrition_/",
   instagramHandle: "@gvnutrition_",
 
   /** Ex.: "5511999998888" */
-  whatsapp: "",
+  whatsapp: "5538999703909",
   /** Ex.: "551133334444" */
   phone: "",
   /** Ex.: "contato@seudominio.com.br" */

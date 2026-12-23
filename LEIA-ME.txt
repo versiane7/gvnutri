@@ -35,24 +35,14 @@ Abra o arquivo  src/data/site.ts  e preencha:
       email:    "contato@seudominio.com.br"
       url:      "https://seudominio.com.br"   (usado no SEO)
 
-Enquanto estiverem vazios, o site mostra [INSERIR NÚMERO] e [INSERIR E-MAIL] e os botões levam ao formulário de agendamento. Assim que preencher, cabeçalho, menu, contato, rodapé e botão flutuante do WhatsApp passam a usar os dados reais.
-
-Na página de privacidade (src/app/privacidade/page.tsx) também há campos [INSERIR ...]: nome/CNPJ do responsável, prazo de retenção e data.
+Enquanto estiverem vazios, esses contatos ficam escondidos e os botões do WhatsApp levam ao formulário de agendamento. Assim que preencher, cabeçalho, menu, contato, rodapé e botão flutuante do WhatsApp passam a usar os dados reais.
 
 
 AGENDAMENTO
-O formulário envia uma SOLICITAÇÃO (não confirma horário sozinho). Os dados são validados no navegador e de novo no servidor (src/app/api/agendamento/route.ts).
+O formulário abre o WhatsApp do visitante com a mensagem pronta (nome, telefone, tipo de atendimento e motivo). Nada é guardado no site; dia e horário são combinados na conversa.
 
-Para receber as solicitações, crie um arquivo  .env.local  na raiz com:
-
-      BOOKING_WEBHOOK_URL=https://endereço-do-seu-webhook
-      BOOKING_WEBHOOK_SECRET=uma-senha-opcional
-
-O site envia um JSON com os dados e um campo "calendarEvent" já no formato do Google Calendar (início, fim, fuso America/Sao_Paulo, status "tentative"). Funciona com Google Apps Script, Make, Zapier, n8n ou qualquer CRM que receba webhooks.
-
-Sem o webhook configurado, o visitante vê "Solicitação registrada" e é orientado a enviar também pelo WhatsApp — nada é dado como confirmado.
-
-Horários e tipos de atendimento: src/lib/booking.ts (TIME_SLOTS e SERVICE_TYPES).
+Precisa do número preenchido em src/data/site.ts.
+Tipos de atendimento e texto da mensagem: src/lib/booking.ts.
 
 
 CONTEÚDO CIENTÍFICO
@@ -63,4 +53,4 @@ PARA PUBLICAR
       npm run build
       npm start
 
-Ou envie a pasta para a Vercel (vercel.com) e configure as variáveis do agendamento no painel do projeto.
+Ou envie a pasta para a Vercel (vercel.com).

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/brand/Logo";
 import { ArrowRight } from "@/components/ui/Icons";
-import { CONTACT, SITE } from "@/data/site";
+import { CONTACT, SITE, hasWhatsApp } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
@@ -16,13 +16,12 @@ const SECTIONS = [
     t: "1. Quem somos",
     p: [
       `Este site (${SITE.name}) é um projeto educativo sobre dopamina, neurociência e comportamento, que também recebe solicitações de agendamento de consultas.`,
-      "Responsável pelo tratamento dos dados: [INSERIR NOME OU RAZÃO SOCIAL] — [INSERIR CPF/CNPJ].",
     ],
   },
   {
     t: "2. Quais dados coletamos",
     p: [
-      "Somente o que você informa no formulário de agendamento: nome, telefone/WhatsApp, e-mail, data e horário de preferência, tipo de atendimento e, se quiser, o motivo do contato.",
+      "Somente o que você informa no formulário de agendamento: nome, telefone/WhatsApp, tipo de atendimento e, se quiser, o motivo do contato.",
       "O site não usa cookies de publicidade nem ferramentas de rastreamento de terceiros.",
     ],
   },
@@ -43,15 +42,14 @@ const SECTIONS = [
   {
     t: "5. Armazenamento e prazo",
     p: [
-      "As solicitações são encaminhadas ao sistema de agenda ou atendimento do responsável e guardadas pelo tempo necessário para o contato e para obrigações legais.",
-      "Prazo de retenção: [INSERIR PRAZO].",
+      "O site não armazena os dados do formulário. Eles são usados para montar uma mensagem que você mesmo envia pelo WhatsApp, e a conversa fica guardada pelo tempo necessário para o contato e para obrigações legais.",
     ],
   },
   {
     t: "6. Seus direitos",
     p: [
       "Você pode pedir a qualquer momento: confirmação e acesso aos dados, correção, anonimização ou exclusão, informação sobre compartilhamento e revogação do consentimento (art. 18 da LGPD).",
-      `Para exercer esses direitos, escreva para ${CONTACT.emailLabel}.`,
+      `Para exercer esses direitos, fale com a gente ${hasWhatsApp ? `pelo WhatsApp ${CONTACT.whatsappLabel}` : `pelo Instagram ${SITE.instagramHandle}`}.`,
     ],
   },
   {
@@ -81,7 +79,7 @@ export default function PrivacyPage() {
           Transparência sobre os dados enviados pelo formulário de agendamento, de acordo com a Lei Geral de Proteção de
           Dados (Lei nº 13.709/2018).
         </p>
-        <p className="mono pv__updated">Última atualização: [INSERIR DATA]</p>
+        <p className="mono pv__updated">Última atualização: 23/12/2026</p>
 
         {SECTIONS.map((s) => (
           <section key={s.t} className="pv__sec">

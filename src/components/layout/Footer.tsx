@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { scrollToTarget } from "@/components/effects/SmoothScroll";
 import { InstagramIcon } from "@/components/ui/Icons";
-import { CONTACT, SITE, externalProps, waLink } from "@/data/site";
+import { CONTACT, SITE, externalProps, hasEmail, hasWhatsApp, waLink } from "@/data/site";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useClientValue } from "@/lib/useClientValue";
@@ -58,8 +58,8 @@ export function Footer() {
       t: "Contato",
       links: [
         { l: "Agendar consulta", h: "#agendar" },
-        { l: `WhatsApp ${CONTACT.whatsappLabel}`, h: wa },
-        { l: `E-mail ${CONTACT.emailLabel}`, h: CONTACT.emailHref },
+        ...(hasWhatsApp ? [{ l: `WhatsApp ${CONTACT.whatsappLabel}`, h: wa }] : []),
+        ...(hasEmail ? [{ l: `E-mail ${CONTACT.emailLabel}`, h: CONTACT.emailHref }] : []),
         { l: `Instagram ${SITE.instagramHandle}`, h: SITE.instagram },
       ],
     },

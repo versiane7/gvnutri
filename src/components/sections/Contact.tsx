@@ -3,13 +3,13 @@
 import { useRef } from "react";
 
 import { scrollToTarget } from "@/components/effects/SmoothScroll";
-import { ArrowUpRight, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { CONTACT, externalProps, hasEmail, hasPhone, hasWhatsApp, waLink } from "@/data/site";
+import { ArrowUpRight, InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { CONTACT, SITE, externalProps, hasEmail, hasPhone, hasWhatsApp, waLink } from "@/data/site";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const SUPPORT = [
-  { t: "Canal de atendimento", d: "Atendimento pelo WhatsApp e por e-mail em horário comercial." },
+  { t: "Canal de atendimento", d: "Atendimento pelo WhatsApp em horário comercial." },
   { t: "Dúvidas sobre consultas", d: "Formatos, duração, preparação e como funciona a primeira conversa." },
   { t: "Informações sobre o projeto", d: "Conteúdo, fontes científicas, parcerias e uso educacional do material." },
   { t: "Atendimento ao visitante", d: "Sugestões, correções de conteúdo e acessibilidade do site." },
@@ -52,7 +52,8 @@ export function Contact() {
     { k: "Telefone", v: CONTACT.phoneLabel, href: CONTACT.phoneHref, icon: <PhoneIcon width={22} height={22} />, ok: hasPhone },
     { k: "WhatsApp", v: CONTACT.whatsappLabel, href: wa, icon: <WhatsAppIcon width={22} height={22} />, ok: hasWhatsApp },
     { k: "E-mail", v: CONTACT.emailLabel, href: CONTACT.emailHref, icon: <MailIcon width={22} height={22} />, ok: hasEmail },
-  ];
+    { k: "Instagram", v: SITE.instagramHandle, href: SITE.instagram, icon: <InstagramIcon width={22} height={22} />, ok: true },
+  ].filter((l) => l.ok);
 
   return (
     <section className="ct" id="contato" ref={root} aria-labelledby="ct-title">
@@ -65,7 +66,7 @@ export function Contact() {
           <ul className="ct__lines">
             {lines.map((l) => (
               <li key={l.k}>
-                <a className={`ct__line${l.ok ? "" : " is-pending"}`} href={l.href} {...externalProps(l.href)} onClick={anchor(l.href)}>
+                <a className="ct__line" href={l.href} {...externalProps(l.href)} onClick={anchor(l.href)}>
                   <span className="ct__icon">{l.icon}</span>
                   <span className="ct__txt">
                     <span className="mono">{l.k}</span>
