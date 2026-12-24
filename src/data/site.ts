@@ -14,7 +14,7 @@ export const SITE = {
   instagramHandle: "@gvnutrition_",
 
   /** Ex.: "5511999998888" */
-  whatsapp: "5538999703909",
+  whatsapp: "5538997512023",
   /** Ex.: "551133334444" */
   phone: "",
   /** Ex.: "contato@seudominio.com.br" */
